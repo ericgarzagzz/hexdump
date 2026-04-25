@@ -5,6 +5,7 @@ TARGET    := arm64-apple-macos13
 SRC_DIR   := src
 BUILD_DIR := build
 BIN       := $(BUILD_DIR)/hexdump
+BIN_ARGS  := src/main.s
 
 SRCS      := $(wildcard $(SRC_DIR)/*.s)
 OBJS      := $(patsubst $(SRC_DIR)/%.s,$(BUILD_DIR)/%.o,$(SRCS))
@@ -31,7 +32,7 @@ $(BIN): $(OBJS)
 	dsymutil $@
 
 run: $(BIN)
-	$(BIN)
+	$(BIN) $(BIN_ARGS)
 
 clean:
 	rm -rf $(BUILD_DIR)
