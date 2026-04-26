@@ -13,7 +13,7 @@
 	help_msg_end:
 	.set help_msg_len, help_msg_end - help_msg
 
-	file_err_msg: .ascii "An error occured while trying to read the file\n"
+	file_err_msg: .ascii "An error occured while trying to open the file\n"
 	file_err_msg_end:
 	.set file_err_msg_len, file_err_msg_end - file_err_msg
 
@@ -46,7 +46,7 @@ open_file_read:
 	ret
 
 /*
-_file_err: Exit program after showing file error message. Used for handling read error on the input file path
+_file_err: Exit program after showing file open error message. Used for handling open file error thrown by open_file_read
 */
 _file_err:
 	; write file_err_msg to stderr
